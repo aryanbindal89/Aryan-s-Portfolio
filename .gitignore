@@ -1,0 +1,94 @@
+# =====================================================================
+#  SECRETS & CONFIDENTIAL — never commit these
+# =====================================================================
+# Environment files (real keys, passwords, database URLs).
+# Only the *.env.example templates are committed.
+.env
+.env.*
+*.env
+!.env.example
+!**/.env.example
+
+# Keys, certificates and credentials
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa*
+id_ed25519*
+secrets.json
+credentials.json
+service-account*.json
+*.secret
+*.secrets
+
+# Databases and dumps (contain contact messages and admin accounts)
+*.sqlite3
+*.sqlite3-journal
+*.db
+*.sql
+*.dump
+*.bak
+
+# User uploads (resume, certificates, screenshots, profile photo)
+backend/media/
+media/
+
+# Local tool / assistant settings
+.claude/settings.local.json
+.claude/
+
+# =====================================================================
+#  Python / Django
+# =====================================================================
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+backend/staticfiles/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# =====================================================================
+#  Node / Vite / tests
+# =====================================================================
+node_modules/
+dist/
+dist-ssr/
+*.tsbuildinfo
+.vite/
+.eslintcache
+coverage/
+frontend/playwright-report/
+frontend/test-results/
+frontend/blob-report/
+frontend/playwright/.cache/
+
+# =====================================================================
+#  Logs, OS and editors
+# =====================================================================
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*~
+
+# Stray local notes / session logs (not part of the project)
+RealmLocation.java
+*.transcript
+*.session.log

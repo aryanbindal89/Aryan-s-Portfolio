@@ -1,0 +1,26 @@
+# Render blueprint for the Django API + PostgreSQL. Frontend: deploy frontend/ to Vercel or Netlify.
+databases:
+  - name: portfolio-db
+    plan: free
+services:
+  - type: web
+    name: portfolio-api
+    runtime: docker
+    dockerfilePath: backend/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health/
+    envVars:
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_DEBUG
+        value: "false"
+      - key: DATABASE_URL
+        fromDatabase: { name: portfolio-db, property: connectionString }
+      - key: DJANGO_ALLOWED_HOSTS
+        sync: false
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
+      - key: CSRF_TRUSTED_ORIGINS
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
