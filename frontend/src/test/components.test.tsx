@@ -17,10 +17,12 @@ describe('SkillTree', () => {
   })
 })
 
+const formOn = { ...fallbackContent.settings, contact_form_enabled: true }
+
 describe('Communication form', () => {
   it('validates on the client before sending', async () => {
     const fetchSpy = vi.spyOn(globalThis, 'fetch')
-    render(<Communication profile={fallbackContent.profile} settings={fallbackContent.settings} />)
+    render(<Communication profile={fallbackContent.profile} settings={formOn} />)
     fireEvent.submit(screen.getByRole('button', { name: /send/i }).closest('form')!)
     expect(await screen.findAllByText(/required|at least|valid/i)).not.toHaveLength(0)
     expect(fetchSpy).not.toHaveBeenCalled()
@@ -28,7 +30,7 @@ describe('Communication form', () => {
 
   it('submits valid input to the contact endpoint', async () => {
     const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(JSON.stringify({ detail: 'ok' }), { status: 201, headers: { 'Content-Type': 'application/json' } }))
-    render(<Communication profile={fallbackContent.profile} settings={fallbackContent.settings} />)
+    render(<Communication profile={fallbackContent.profile} settings={formOn} />)
     await userEvent.type(screen.getByLabelText('Name'), 'Test Visitor')
     await userEvent.type(screen.getByLabelText('Email'), 'visitor@example.com')
     await userEvent.type(screen.getByLabelText('Subject'), 'Collaboration')

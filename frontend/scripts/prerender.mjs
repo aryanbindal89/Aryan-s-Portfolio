@@ -65,7 +65,7 @@ function body(d) {
 <section id="missions"><h2>Projects</h2>${projects}</section>
 <section id="achievements"><h2>Achievements</h2><ul>${achievements}</ul></section>
 <section id="journey"><h2>Journey</h2><ol>${timeline}</ol></section>
-<section id="contact"><h2>Contact</h2><ul>${links}</ul><p>Use the contact form on this page (JavaScript required) to send a message.</p></section>
+<section id="contact"><h2>Contact</h2><ul>${p?.public_email ? `<li>Email: <a href="mailto:${esc(p.public_email)}">${esc(p.public_email)}</a></li>` : ''}${p?.public_phone ? `<li>Phone: <a href="tel:${esc(p.public_phone.replace(/[^\d+]/g, ''))}">${esc(p.public_phone)}</a></li>` : ''}${links}</ul></section>
 </div>`
 }
 

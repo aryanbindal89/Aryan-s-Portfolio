@@ -93,9 +93,10 @@ def faq_answer(message: str, kb: Knowledge) -> str:
     if intent == "education":
         return f"{kb.name} is pursuing {kb.education}." if kb.education else "Education details are not published."
     if intent == "contact":
-        links = ", ".join(f"{l['platform']}: {l['url']}" for l in kb.links)
-        email = f" Email: {kb.public_email}." if kb.public_email else ""
-        return f"Use the Communication Channel form at the bottom of the page.{email}" + (f" Also find him on {links}." if links else "")
+        parts = [f"Email: {kb.public_email}" if kb.public_email else "", f"Phone: {kb.public_phone}" if kb.public_phone else ""]
+        parts += [f"{l['platform']}: {l['url']}" for l in kb.links]
+        details = ". ".join(p for p in parts if p)
+        return f"You can reach {kb.name} directly. {details}." if details else "See the Communication Channel section at the bottom of the page."
     if intent == "github":
         gh = next((l["url"] for l in kb.links if l["platform"].lower() == "github"), None)
         return f"GitHub: {gh}" if gh else "The GitHub link is not published yet."

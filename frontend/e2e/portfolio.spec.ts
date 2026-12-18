@@ -86,11 +86,14 @@ test('terminal runs only predefined commands', async ({ page, isMobile }) => {
   await expect(term).toBeHidden()
 })
 
-test('contact form validates input before sending', async ({ page }) => {
+test('contact section shows email, phone and LinkedIn links', async ({ page }) => {
   await prep(page)
   await page.goto('/contact')
-  await page.getByRole('button', { name: /send/i }).click()
-  await expect(page.locator('[aria-invalid="true"]').first()).toBeVisible()
+  const section = page.locator('#contact')
+  await expect(section.locator('a[href="mailto:aryan.agr90452@gmail.com"]')).toBeVisible()
+  await expect(section.locator('a[href="tel:+919045241620"]')).toBeVisible()
+  await expect(section.locator('a[href="https://www.linkedin.com/in/aryan-agrawal-2026-cse/"]')).toBeVisible()
+  await expect(section.locator('form')).toHaveCount(0)
 })
 
 test('RONIN AI answers from public data when the API is unavailable', async ({ page }) => {

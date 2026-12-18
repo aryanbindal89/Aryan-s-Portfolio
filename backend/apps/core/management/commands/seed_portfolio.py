@@ -51,7 +51,7 @@ class Command(BaseCommand):
         p = data["profile"]
         profile = Profile.objects.first() or Profile()
         for key in ("full_name", "headline", "tagline", "alt_taglines", "biography", "university", "degree",
-                    "location", "identities", "interests", "public_email"):
+                    "location", "identities", "interests", "public_email", "public_phone"):
             setattr(profile, key, p[key])
         profile.admin_notes = profile.admin_notes or (
             "TO CONFIRM: public email, LinkedIn URL, profile photo, resume PDF, location."

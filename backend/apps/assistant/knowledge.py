@@ -18,6 +18,7 @@ class Knowledge:
     community: list[str] = field(default_factory=list)
     links: list[dict] = field(default_factory=list)
     public_email: str = ""
+    public_phone: str = ""
 
     def as_context(self) -> str:
         lines = [f"Name: {self.name}", f"Headline: {self.headline}", f"Education: {self.education}"]
@@ -42,7 +43,9 @@ class Knowledge:
             lines.append("Community: " + ", ".join(self.community))
         for link in self.links:
             lines.append(f"Link ({link['platform']}): {link['url']}")
-        lines.append("Contact: use the contact form on the portfolio" + (f" or email {self.public_email}" if self.public_email else ""))
+        contact = [f"email {self.public_email}" if self.public_email else "", f"phone {self.public_phone}" if self.public_phone else ""]
+        contact += [f"{l['platform']} {l['url']}" for l in self.links if l["platform"] == "LinkedIn"]
+        lines.append("Contact: " + (", ".join(c for c in contact if c) or "see the Communication Channel section"))
         return "\n".join(lines)
 
 
@@ -65,6 +68,7 @@ def build_knowledge() -> Knowledge:
         kb.interests = list(profile.interests or [])
         kb.links = [{"platform": l.get_platform_display(), "url": l.url} for l in profile.social_links.all() if l.is_visible]
         kb.public_email = profile.public_email
+        kb.public_phone = profile.public_phone
     for p in Project.objects.public():
         kb.projects.append(
             {

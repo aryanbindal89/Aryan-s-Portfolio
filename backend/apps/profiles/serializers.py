@@ -30,6 +30,7 @@ class ProfileSerializer(serializers.ModelSerializer):
             "identities",
             "interests",
             "public_email",
+            "public_phone",
             "profile_image_url",
             "resume_url",
             "social_links",

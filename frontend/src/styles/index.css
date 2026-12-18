@@ -154,6 +154,11 @@ html.has-custom-cursor [contenteditable] {
   cursor: text;
 }
 
+/* Headings focused by script (section links) need no visible ring. */
+[tabindex='-1']:focus {
+  outline: none;
+}
+
 @layer components {
   .sr-only-focusable:not(:focus) {
     position: absolute;

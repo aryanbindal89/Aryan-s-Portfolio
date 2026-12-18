@@ -107,7 +107,23 @@ class PublicApiTests(SeededTestCase):
 
 
 class ContactTests(SeededTestCase):
+    """The form is off in the seed content but can be switched on in the admin, so it is tested switched on."""
+
     payload = {"name": "Recruiter", "email": "r@example.com", "subject": "Hello there", "message": "I'd like to talk about a role."}
+
+    def setUp(self):
+        super().setUp()
+        site = SiteSettings.load()
+        site.contact_form_enabled = True
+        site.save()
+
+    def test_closed_form_refuses_messages(self):
+        site = SiteSettings.load()
+        site.contact_form_enabled = False
+        site.save()
+        res = self.client.post("/api/v1/contact/", self.payload, format="json")
+        self.assertEqual(res.status_code, 503)
+        self.assertEqual(ContactMessage.objects.count(), 0)
 
     def test_valid_message_stored(self):
         res = self.client.post("/api/v1/contact/", self.payload, format="json")

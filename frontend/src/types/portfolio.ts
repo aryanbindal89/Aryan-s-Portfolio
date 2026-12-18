@@ -21,6 +21,7 @@ export interface Profile {
   identities: string[]
   interests: string[]
   public_email: string
+  public_phone?: string
   profile_image_url: string | null
   resume_url: string | null
   social_links: SocialLink[]

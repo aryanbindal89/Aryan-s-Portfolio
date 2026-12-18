@@ -55,6 +55,12 @@ export function Communication({ profile, settings }: { profile: Profile | null; 
   }
 
   const links = profile?.social_links ?? []
+  const phone = profile?.public_phone?.trim()
+  const cards = [
+    profile?.public_email && { label: 'Email', kanji: '文', value: profile.public_email, href: `mailto:${profile.public_email}`, external: false },
+    phone && { label: 'Phone', kanji: '話', value: phone, href: `tel:${phone.replace(/[^\d+]/g, '')}`, external: false },
+    ...links.map((l) => ({ label: PLATFORM_LABEL[l.platform] ?? l.label, kanji: l.platform === 'linkedin' ? '縁' : l.platform === 'github' ? '碼' : '道', value: l.url.replace(/^https?:\/\/(www\.)?/, '').replace(/^linkedin\.com\//, '').replace(/\/$/, ''), href: l.url, external: true })),
+  ].filter(Boolean) as { label: string; kanji: string; value: string; href: string; external: boolean }[]
   const resume = settings.resume_visible ? profile?.resume_url : null
 
   return (
@@ -71,32 +77,37 @@ export function Communication({ profile, settings }: { profile: Profile | null; 
           }
           intro="Open to internships, collaborations, hackathon teams and conversations about AI, web engineering and security."
         />
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-          <div className="space-y-4">
-            {profile?.public_email && (
-              <a href={`mailto:${profile.public_email}`} className="bracket flex items-center justify-between p-5 hover:border-accent">
-                <span>
-                  <span className="mono block text-[0.62rem] uppercase tracking-[0.25em] text-muted">Email</span>
-                  <span className="text-lg">{profile.public_email}</span>
-                </span>
-                <span aria-hidden="true">→</span>
-              </a>
-            )}
-            {links.map((l) => (
-              <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer me" className="bracket flex items-center justify-between p-5 hover:border-accent">
-                <span>
-                  <span className="mono block text-[0.62rem] uppercase tracking-[0.25em] text-muted">{PLATFORM_LABEL[l.platform] ?? l.label}</span>
-                  <span className="text-lg">{l.url.replace(/^https?:\/\//, '')}</span>
-                </span>
-                <span aria-hidden="true">↗</span>
-              </a>
-            ))}
+        <div className={settings.contact_form_enabled ? 'grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]' : ''}>
+          <div>
+            <ul className={`grid grid-cols-1 gap-4 ${settings.contact_form_enabled ? '' : 'md:grid-cols-2'}`}>
+              {cards.map((c) => (
+                <li key={c.href} className="min-w-0">
+                  <a
+                    href={c.href}
+                    {...(c.external ? { target: '_blank', rel: 'noopener noreferrer me' } : {})}
+                    onClick={() => trackEvent('contact_click')}
+                    className="bracket group flex h-full items-center gap-4 p-4 sm:gap-5 sm:p-5 transition-colors hover:border-accent md:p-6"
+                  >
+                    <span aria-hidden="true" className="kanji grid h-12 w-12 shrink-0 place-items-center border border-line text-xl text-accent transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-white">
+                      {c.kanji}
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="mono block text-[0.62rem] uppercase tracking-[0.25em] text-muted">{c.label}</span>
+                      <span className="block truncate text-lg">{c.value}</span>
+                    </span>
+                    <span aria-hidden="true" className="text-muted transition-transform group-hover:translate-x-1 group-hover:text-accent">
+                      {c.external ? '↗' : '→'}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
             {resume && (
-              <a href={resume} download onClick={() => trackEvent('resume_download')} className="btn btn-primary w-full">
+              <a href={resume} download onClick={() => trackEvent('resume_download')} className="btn btn-primary mt-4 w-full">
                 Download résumé
               </a>
             )}
-            <div className="flex items-center gap-4 pt-4">
+            <div className="flex items-center gap-4 pt-8">
               <Hanko size={60} />
               <p className="font-display text-xl italic text-muted">Every challenge is another level to unlock.</p>
             </div>
@@ -141,9 +152,7 @@ export function Communication({ profile, settings }: { profile: Profile | null; 
                 </p>
               </div>
             </form>
-          ) : (
-            <p className="bracket p-6 text-muted">The contact form is currently closed. Please reach out via the links.</p>
-          )}
+          ) : null}
         </div>
       </div>
     </section>

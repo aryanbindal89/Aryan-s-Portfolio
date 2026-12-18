@@ -17,7 +17,8 @@ class Profile(TimeStampedModel):
     interests = models.JSONField(default=list, blank=True)
     profile_image = models.ImageField(upload_to="profile/", blank=True, validators=image_validators)
     resume = models.FileField(upload_to="resume/", blank=True, validators=resume_validators)
-    public_email = models.EmailField(blank=True, help_text="Leave blank to keep email private (contact form only).")
+    public_email = models.EmailField(blank=True, help_text="Shown publicly on the contact section. Leave blank to hide.")
+    public_phone = models.CharField(max_length=20, blank=True, help_text="Shown publicly with a call link, e.g. +91 90452 41620. Leave blank to hide.")
     admin_notes = models.TextField(blank=True, help_text="Private. Never exposed by the API.")
 
     def __str__(self) -> str:

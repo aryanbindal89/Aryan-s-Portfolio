@@ -65,11 +65,12 @@ export const COMMANDS: Record<string, { help: string; run: Handler; hidden?: boo
     run: (_, { data }) => ({ lines: data.achievements.map((a) => `  ★ ${a.title}${a.organization ? ` — ${a.organization}` : ''}`) }),
   },
   contact: {
-    help: 'Go to the communication channel',
+    help: 'Show contact details',
     run: (_, ctx) => {
+      const p = ctx.data.profile
+      const lines = [p?.public_email && `  Email    ${p.public_email}`, p?.public_phone && `  Phone    ${p.public_phone}`, ...(p?.social_links ?? []).map((l) => `  ${(l.label || l.platform).padEnd(8)} ${l.url}`)].filter(Boolean) as string[]
       ctx.go('contact')
-      ctx.close()
-      return { lines: ['Opening communication channel…'] }
+      return { lines: lines.length ? lines : ['Opening communication channel…'] }
     },
   },
   github: {

@@ -17,7 +17,7 @@ class ProfileAdmin(admin.ModelAdmin):
         ("Story", {"fields": ("biography",)}),
         ("Education", {"fields": ("university", "degree", "location")}),
         ("Files", {"fields": ("profile_image", "resume")}),
-        ("Contact", {"fields": ("public_email",)}),
+        ("Contact", {"fields": ("public_email", "public_phone")}),
         ("Private", {"fields": ("admin_notes",), "classes": ("collapse",)}),
     )
 

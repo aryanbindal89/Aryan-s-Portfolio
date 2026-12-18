@@ -17,7 +17,10 @@ export function localAnswer(q: string, d: PortfolioBundle): string {
       .join(' ')
   }
   const has = (...k: string[]) => k.some((x) => text.includes(x))
-  if (has('contact', 'email', 'reach', 'hire', 'connect')) return 'Use the Communication Channel form at the bottom of the page, or find Aryan on GitHub: https://github.com/aryanbindal89'
+  if (has('contact', 'email', 'reach', 'hire', 'connect', 'phone', 'call', 'linkedin')) {
+    const details = [p?.public_email && `Email: ${p.public_email}`, p?.public_phone && `Phone: ${p.public_phone}`, ...(p?.social_links ?? []).map((l) => `${l.label || l.platform}: ${l.url}`)].filter(Boolean)
+    return details.length ? `You can reach Aryan directly. ${details.join(' · ')}` : 'See the Communication Channel section at the bottom of the page.'
+  }
   if (has('achievement', 'award', 'ideathon', 'ambassador', 'summit')) return 'Verified achievements: ' + d.achievements.map((a) => a.title + (a.organization ? ` (${a.organization})` : '')).join('; ') + '.'
   if (has('experience', 'intern', 'gao', 'club', 'community')) return [...d.experience.map((e) => `${e.role} at ${e.organization}`), ...d.community.map((c) => c.name)].join('; ') + '.'
   if (has('skill', 'tech', 'stack', 'language', 'tools', 'use')) {

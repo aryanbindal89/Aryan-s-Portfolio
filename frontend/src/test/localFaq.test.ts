@@ -15,10 +15,11 @@ describe('offline RONIN FAQ', () => {
     expect(a).not.toContain('github.com')
   })
 
-  it('points to the contact form without exposing a private email', () => {
+  it('gives only the published contact details', () => {
     const a = localAnswer('how can I contact him', fallbackContent)
-    expect(a).toMatch(/Communication Channel/)
-    expect(a).not.toMatch(/@\w+\.\w+/)
+    expect(a).toContain('aryan.agr90452@gmail.com')
+    expect(a).toContain('+91 90452 41620')
+    expect(a).toContain('linkedin.com/in/aryan-agrawal-2026-cse')
   })
 
   it('reports learning status honestly', () => {

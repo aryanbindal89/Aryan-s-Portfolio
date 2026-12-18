@@ -19,6 +19,7 @@ ALLOWED_EVENTS = {
     "project_open",
     "crest_found",
     "resume_download",
+    "contact_click",
 }
 
 

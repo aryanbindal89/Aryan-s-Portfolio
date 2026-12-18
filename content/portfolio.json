@@ -10,7 +10,7 @@
     "show_experience": true,
     "show_community": true,
     "terminal_enabled": true,
-    "contact_form_enabled": true,
+    "contact_form_enabled": false,
     "feature_toggles": {},
     "ai_provider": "faq"
   },
@@ -48,11 +48,13 @@
       "Drone technology",
       "Emerging technologies"
     ],
-    "public_email": "",
+    "public_email": "aryan.agr90452@gmail.com",
+    "public_phone": "+91 90452 41620",
     "profile_image_url": null,
     "resume_url": null,
     "social_links": [
-      { "platform": "github", "label": "GitHub", "url": "https://github.com/aryanbindal89", "display_order": 0 }
+      { "platform": "linkedin", "label": "LinkedIn", "url": "https://www.linkedin.com/in/aryan-agrawal-2026-cse/", "display_order": 0 },
+      { "platform": "github", "label": "GitHub", "url": "https://github.com/aryanbindal89", "display_order": 1 }
     ]
   },
   "projects": [
